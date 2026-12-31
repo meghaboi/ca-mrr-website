@@ -1,0 +1,14 @@
+{
+  "name": "camrr-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node _src/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "motion": "^15.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

@@ -27,6 +27,13 @@
   overlayLinks.forEach((link)=>link.addEventListener("click",closeMenu));
   navLinks.forEach((link)=>link.addEventListener("click",closeMenu));
 
+  document.addEventListener("keydown",(event)=>{
+    if(event.key==="Escape"&&body.classList.contains("nav-open")){
+      closeMenu();
+      if(toggle)toggle.focus();
+    }
+  });
+
   const page=body.dataset.page;
   if(page){
     [...navLinks,...overlayLinks].forEach((link)=>{
@@ -46,57 +53,16 @@
             observer.unobserve(entry.target);
           }
         });
-      },{threshold:.15});
+      },{threshold:.08});
       revealItems.forEach((item)=>revealObserver.observe(item));
     }
   }
-
-  const counters=[...document.querySelectorAll("[data-counter]")];
-  const runCounter=(el)=>{
-    const target=Number(el.dataset.counter||0);
-    const suffix=el.dataset.suffix||"";
-    if(reduceMotion){
-      el.textContent=`${target}${suffix}`;
-      return;
-    }
-    const start=performance.now();
-    const duration=1300;
-    const tick=(now)=>{
-      const progress=Math.min((now-start)/duration,1);
-      const current=Math.floor(progress*target);
-      el.textContent=`${current}${suffix}`;
-      if(progress<1)requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-
-  if(counters.length){
-    if(reduceMotion||!("IntersectionObserver" in window)){
-      counters.forEach(runCounter);
-    }else{
-      const counterObserver=new IntersectionObserver((entries,observer)=>{
-        entries.forEach((entry)=>{
-          if(entry.isIntersecting){
-            runCounter(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      },{threshold:.35});
-      counters.forEach((counter)=>counterObserver.observe(counter));
-    }
-  }
-
-  const pattern=document.querySelector("[data-parallax]");
-  let parallaxEnabled=!reduceMotion&&window.innerWidth>=768&&Boolean(pattern);
-  const onResize=()=>{parallaxEnabled=!reduceMotion&&window.innerWidth>=768&&Boolean(pattern);};
-  window.addEventListener("resize",onResize);
 
   let ticking=false;
   const applyScrollState=()=>{
     ticking=false;
     const y=window.scrollY||0;
-    if(header)header.classList.toggle("scrolled",y>80);
-    if(parallaxEnabled&&pattern)pattern.style.transform=`translate3d(0,${Math.round(y*0.4)}px,0)`;
+    if(header)header.classList.toggle("scrolled",y>24);
   };
 
   const onScroll=()=>{
