@@ -83,12 +83,11 @@
     <section class="section section-dark">
       <div class="container reveal">
         <h2 class="section-title">Send an Enquiry</h2>
-        <form class="panel" action="https://formsubmit.co/pamidiramarao@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New Website Enquiry - M R R & Associates">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table">
-          <input type="text" name="_honey" style="display:none">
-          <input type="hidden" name="_next" value="https://camrr.co.in/thank-you">
+        <form class="panel" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="648c5569-7796-45e5-83a5-fab967317f7b">
+          <input type="hidden" name="subject" value="New Website Enquiry - M R R & Associates">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="redirect" value="https://camrr.co.in/thank-you">
           <div class="form-grid">
             <div>
               <label for="name">Name</label>
@@ -96,7 +95,7 @@
             </div>
             <div>
               <label for="email">Email</label>
-              <input id="email" name="Email" type="email" required>
+              <input id="email" name="email" type="email" required>
             </div>
             <div>
               <label for="phone">Phone</label>
